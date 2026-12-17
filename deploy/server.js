@@ -17,4 +17,13 @@ if (process.env.N8N_USER_FOLDER) {
 	fs.mkdirSync(process.env.N8N_USER_FOLDER, { recursive: true });
 }
 
+// LiteSpeed lsnode.js permits only one http.Server.listen() call per process;
+// TaskRunnerModule starts a second HTTP broker server on 5679 which lsnode.js ignores and hangs startup.
+const { Container } = require(require.resolve('@n8n/di', { paths: [n8nRoot] }));
+const { GlobalConfig, TaskRunnersConfig } = require(require.resolve('@n8n/config', {
+	paths: [n8nRoot],
+}));
+Container.get(TaskRunnersConfig).enabled = false;
+Container.get(GlobalConfig).taskRunners.enabled = false;
+
 require(n8nBin);
