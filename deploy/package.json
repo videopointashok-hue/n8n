@@ -1,0 +1,17 @@
+{
+  "name": "n8n-hostinger-deploy",
+  "version": "2.2.0",
+  "private": true,
+  "description": "Lightweight prebuilt n8n runtime entrypoint for Hostinger Node.js hosting",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.16 <=24.x"
+  },
+  "scripts": {
+    "build": "node -e \"console.log('Prebuilt n8n 2.2.0 runtime ready')\"",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "n8n": "2.2.0"
+  }
+}
